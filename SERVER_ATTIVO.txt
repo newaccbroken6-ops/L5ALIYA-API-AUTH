@@ -1,0 +1,159 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║           ✅ SERVER AUTH ATTIVO IN LOCALE! ✅                ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+🌐 URL Server: http://localhost:3000
+
+📊 Status: RUNNING ✅
+📝 Formato Keys: SUPERNOVA-XXXXXX
+
+═══════════════════════════════════════════════════════════════
+
+🔐 PASSO 1: LOGIN ADMIN PANEL
+
+Apri nel browser:
+👉 http://localhost:3000/login.html
+
+Credenziali:
+📧 Username: admin
+🔑 Password: admin
+
+⚠️ IMPORTANTE: Cambia la password dopo il primo login!
+
+═══════════════════════════════════════════════════════════════
+
+🔑 PASSO 2: GENERA UNA KEY TEST
+
+Dopo il login vai su:
+👉 http://localhost:3000/admin.html
+
+Impostazioni per key test:
+┌─────────────────────────────────────────┐
+│ Expiry Days:  30                        │
+│ Max Uses:     999999                    │
+│ Count:        1                         │
+│ Custom Part:  TEST-001                  │
+└─────────────────────────────────────────┘
+
+Click: "Generate Keys"
+
+Copia la key generata, sarà tipo:
+📋 SUPERNOVA-TEST-001
+
+═══════════════════════════════════════════════════════════════
+
+🧪 PASSO 3: TESTA LA KEY (PowerShell)
+
+Apri PowerShell e esegui:
+
+$headers = @{
+    "x-api-key" = "SUPERNOVA-TEST-001"
+    "x-hwid" = "TEST-HWID-12345"
+}
+Invoke-RestMethod -Uri "http://localhost:3000/api/validate-key" -Method POST -Headers $headers
+
+Risposta attesa: ✅
+{
+  "ok": true,
+  "user": { "id": 1, "username": "admin" },
+  "key": { "id": 1, ... }
+}
+
+═══════════════════════════════════════════════════════════════
+
+🎮 PASSO 4: TESTA NEL CHEAT
+
+1. Compila il cheat (se non l'hai fatto)
+2. Avvia il cheat
+3. Vedrai schermata login con:
+   - Campo: "Enter API Key"
+   - HWID mostrato sotto
+   - Bottone: "Activate"
+4. Inserisci: SUPERNOVA-TEST-001
+5. Click "Activate"
+
+✅ Se tutto ok → Login SUCCESS → Menu si apre!
+
+═══════════════════════════════════════════════════════════════
+
+🛑 FERMARE IL SERVER
+
+Per fermare il server quando hai finito i test:
+1. Torna al terminale/PowerShell dove gira il server
+2. Premi: Ctrl+C
+
+═══════════════════════════════════════════════════════════════
+
+📊 MONITORAGGIO
+
+Logs del server in tempo reale:
+- Vedi tutte le richieste nel terminale
+- Login, validazioni, errori
+
+Database:
+📁 data.sqlite (creato automaticamente)
+- Contiene users e api_keys
+
+═══════════════════════════════════════════════════════════════
+
+🚀 DEPLOY SU RENDER (Quando Pronto)
+
+Segui la guida: GUIDA_COMPLETA_HOSTING.md
+
+1. Push su GitHub
+2. Connetti a Render.com
+3. Deploy automatico
+4. Ottieni URL: https://NOME.onrender.com
+5. Cambia in main.cpp:
+   CustomAuth customAuth("https://NOME.onrender.com");
+
+═══════════════════════════════════════════════════════════════
+
+❓ TROUBLESHOOTING
+
+Server non parte?
+→ Verifica Node.js installato: node --version
+
+Porta 3000 occupata?
+→ Cambia porta in index.js: const PORT = 3001;
+
+Login non funziona?
+→ Verifica credenziali: admin / admin
+
+Key invalida?
+→ Controlla:
+  - Key generata correttamente?
+  - Formato: SUPERNOVA-XXXXXX
+  - Non bannata/scaduta nel pannello admin
+
+═══════════════════════════════════════════════════════════════
+
+✨ COMANDI RAPIDI
+
+Avviare server:
+cd C:\Users\admin\Downloads\apikey-auth-demo
+node index.js
+
+Eliminare database (ricomincia da zero):
+del data.sqlite
+node index.js
+
+Test API con PowerShell:
+.\TEST_API.ps1
+
+═══════════════════════════════════════════════════════════════
+
+📞 FILE DI SUPPORTO
+
+- QUICK_START.md           → Test rapido
+- GUIDA_COMPLETA_HOSTING.md → Deploy online
+- FORMATO_CAMBIATO.md      → Info formato SUPERNOVA
+- TEST_API.ps1             → Script test automatico
+
+═══════════════════════════════════════════════════════════════
+
+🎉 TUTTO PRONTO PER I TEST!
+
+Il server è in esecuzione e pronto per generare e validare keys!

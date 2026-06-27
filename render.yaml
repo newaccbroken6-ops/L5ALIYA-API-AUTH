@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: linux-auth-api
+    env: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: sqlite-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
